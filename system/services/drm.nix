@@ -8,6 +8,9 @@
     remotePlay.openFirewall = true;
   };
 
+}
+
+{
   environment.systemPackages = with pkgs; [
     rpcs3
     pcsx2
@@ -15,4 +18,3 @@
   ];
 
 }
-
