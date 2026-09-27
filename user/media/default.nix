@@ -3,7 +3,7 @@
 {
   imports = [
     ./chat.nix
-    ./duckstation.nix
+    ./emulators.nix
   ];
 
   home.packages = with pkgs; [
