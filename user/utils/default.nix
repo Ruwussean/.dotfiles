@@ -5,7 +5,7 @@
     ./btop
     ./vscode.nix
     ./streaming.nix
-    ./virtual-machine.nix
+    ./programs.nix
   ];
 
   programs.git.enable = true;

@@ -1,8 +1,9 @@
 { config, pkgs, ... }:
 
 {
-  environment.systemPackages = with pkgs; [
-    krita
-  ];
+  
+  home.packages = [
+  pkgs.krita
+];
 
 }
