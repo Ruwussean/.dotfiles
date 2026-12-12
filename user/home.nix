@@ -25,7 +25,7 @@
     username = "robby";
     homeDirectory = "/home/robby";
     packages = with pkgs; [
-      firefox
+      firefox    
       lutris
       mangohud
       google-chrome
