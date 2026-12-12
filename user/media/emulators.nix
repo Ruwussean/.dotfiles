@@ -7,7 +7,7 @@ let
 
   src = pkgs.fetchurl {
     url = "https://github.com/stenzek/duckstation/releases/download/v${version}/DuckStation-x64.AppImage";
-    hash = "sha256:a2aeaf3ee14d2318e381d91fd2e5a191e49de56ae96350a89c8345d827267151";
+    hash = "sha256:eacdc8677bf22897645f2969c97f1411da577d7117fd634fc2824b13926f8026";
   };
 
   extracted = pkgs.appimageTools.extract { inherit pname version src; };
