@@ -28,7 +28,7 @@
       firefox
       lutris
       mangohud
-      google-chome
+      google-chrome
     ];
   };
 }
