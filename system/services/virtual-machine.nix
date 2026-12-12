@@ -5,15 +5,15 @@
 
   users.users.robby.extraGroups = [ "libvirtd" ];
 
-  enviorment.systemPackages = with pkgs; [
+  environment.systemPackages = with pkgs; [
     virt-manager
     virt-viewer
     spice
     spice-gtk
     spice-protocol
-    win-virtio
+    virtio-win
     win-spice
-    gnome.adwaita-icon-theme
+    adwaita-icon-theme
   ];
 
 
@@ -22,8 +22,6 @@
 
     qemu = {
       swtpm.enable = true;
-      ovmf.enable = true;
-      ovmf.packages = [ pkgs.OVMFFull.fd ];
     };
   };
 

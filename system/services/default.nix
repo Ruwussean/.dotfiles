@@ -10,5 +10,6 @@
     ./networking.nix
     ./packages.nix
     ./users.nix
+    ./virtual-machine.nix
   ];
 }
