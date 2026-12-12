@@ -3,7 +3,7 @@
 {
   imports = [
     ./chat.nix
-    ./emulators.nix
+    ./games
   ];
 
   home.packages = with pkgs; [

@@ -1,13 +1,16 @@
-{ nixpkgs, pkgs, config, ... }:
-
+{ pkgs, ... }:
 
 let
   pname = "duckstation";
-  version = "0.1-11826";
+  # Upstream tags the rolling build `latest` (no `v` prefix) and `preview` for
+  # prereleases; versioned releases look like `v0.1-11826`. Pinning a rolling
+  # tag means the sha256 below must be re-pinned whenever upstream rebuilds —
+  # nix then fails with a hash mismatch (not a 404).
+  version = "latest";
 
   src = pkgs.fetchurl {
-    url = "https://github.com/stenzek/duckstation/releases/download/v${version}/DuckStation-x64.AppImage";
-    hash = "sha256:eacdc8677bf22897645f2969c97f1411da577d7117fd634fc2824b13926f8026";
+    url = "https://github.com/stenzek/duckstation/releases/download/${version}/DuckStation-x64.AppImage";
+    hash = "sha256-6s3IZ3vyKJdkXylpyX8UEdpXfXEX/WNPwoJLE5JvgCY=";
   };
 
   extracted = pkgs.appimageTools.extract { inherit pname version src; };
@@ -33,7 +36,7 @@ let
     stdenv.cc.cc.lib
   ]);
 
-# AppImage binaries use /lib64/ld-linux, which NixOS refuses; point it at nix glibc.
+  # AppImage binaries use /lib64/ld-linux, which NixOS refuses; point it at nix glibc.
   app = pkgs.runCommandLocal "${pname}-app" { nativeBuildInputs = [ pkgs.patchelf ]; } ''
     cp -a ${extracted} $out
     chmod u+w $out/usr/bin/duckstation-qt
@@ -49,11 +52,6 @@ in
       export QT_XKB_CONFIG_ROOT="$XKB_CONFIG_ROOT"
       exec ${app}/usr/bin/duckstation-qt "$@"
     '')
-
-    pkgs.pcsx2
-    pkgs.rpcs3
-    pkgs.melonds
-    pkgs.dolphin-emu
   ];
 
   home.file.".local/share/applications/duckstation.desktop".text = ''
@@ -68,5 +66,4 @@ in
     MimeType=application/x-iso9660-image;
     StartupWMClass=duckstation-qt
   '';
-
-} 
+}
