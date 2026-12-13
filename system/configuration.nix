@@ -16,3 +16,10 @@
 
   system.stateVersion = "26.05";
 }
+
+{
+  services.udev.extraRules = ''
+    # Put your udev rules here
+    SUBSYSTEM=="usb", ATTR{idVendor}=="1234", MODE="0666"
+  '';
+}
