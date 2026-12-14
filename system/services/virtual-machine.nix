@@ -14,7 +14,6 @@
     virtio-win
     win-spice
     adwaita-icon-theme
-    gparted
   ];
 
 

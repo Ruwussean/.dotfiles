@@ -11,5 +11,6 @@
     ./packages.nix
     ./users.nix
     ./virtual-machine.nix
+    ./programs.nix
   ];
 }
