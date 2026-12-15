@@ -6,10 +6,4 @@
     gparted
   ];
 
-
-  nixpkgs.config.allowUnfreePredicate = pkg:
-    builtins.elem (pkg.pname or "") [
-      "ventoy"
-  ];
-  
 }
