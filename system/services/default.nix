@@ -12,5 +12,6 @@
     ./users.nix
     ./virtual-machine.nix
     ./programs.nix
+    ./ventoy.nix
   ];
 }

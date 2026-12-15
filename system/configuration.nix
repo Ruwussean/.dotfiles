@@ -20,4 +20,7 @@
     SUBSYSTEM=="usb", ATTR{idVendor}=="1234", MODE="0666"
     '';
 
+  nixpkgs.config.permittedInsecurePackages = [
+    "ventoy-qt5-1.1.18"
+  ];
 }
