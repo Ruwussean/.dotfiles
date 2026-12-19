@@ -15,9 +15,6 @@
           catppuccin.catppuccin-vsc
           catppuccin.catppuccin-vsc-icons
 
-          github.copilot
-          github.copilot-chat
-
           haskell.haskell
           justusadam.language-haskell
 
