@@ -11,8 +11,7 @@
     ./packages.nix
     ./users.nix
     ./virtual-machine.nix
-    ./programs.nix
     ./ventoy.nix
-    ./tailscale.nix
+    ./server.nix
   ];
 }

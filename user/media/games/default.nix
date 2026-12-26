@@ -3,6 +3,5 @@
 {
   imports = [
     ./emulators
-    ./recomps.nix
   ];
 }

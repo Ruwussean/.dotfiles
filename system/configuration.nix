@@ -1,6 +1,6 @@
 #/etc/nixos/configuration.nix
 
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports = [
@@ -25,4 +25,9 @@
   nixpkgs.config.permittedInsecurePackages = [
     "ventoy-qt5-1.1.18"
   ];
+  documentation = {
+    enable = true;
+    doc.enable = false;
+  };
+  
 }

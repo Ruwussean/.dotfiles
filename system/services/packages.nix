@@ -10,5 +10,6 @@
     curl
     bash
     vim
+    gparted
   ];
 }
