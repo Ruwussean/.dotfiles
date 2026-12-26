@@ -13,5 +13,6 @@
     ./virtual-machine.nix
     ./programs.nix
     ./ventoy.nix
+    ./tailscale.nix
   ];
 }
